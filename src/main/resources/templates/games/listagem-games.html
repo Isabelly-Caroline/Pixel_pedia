@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="pt-br">
+<head>
+    <div th:replace="fragments/config :: config"></div>
+    <meta charset="UTF-8">
+    <title>PixelPedia | Catálogo de Jogos</title>
+
+    <style>
+        /* 1. FUNDO E ESTRUTURA GERAL */
+        html, body {
+            margin: 0;
+            padding: 0;
+            min-height: 100%;
+            background: linear-gradient(rgba(0, 0, 0, 0.75), rgba(0, 0, 0, 0.75)),
+                        url('/assets/img/fundo-login.png') no-repeat center center fixed;
+            background-size: cover;
+        }
+
+        /* 2. BARRA DE BUSCA */
+        .search-container {
+            max-width: 600px;
+            margin: 0 auto 20px auto;
+        }
+
+        .search-input {
+            background: rgba(255, 255, 255, 0.1) !important;
+            border: 1px solid rgba(255, 179, 32, 0.5) !important;
+            color: white !important;
+            border-radius: 50px 0 0 50px !important;
+            padding: 25px 20px !important;
+            box-shadow: none !important;
+        }
+
+        .btn-search {
+            background: #ffb320 !important;
+            color: #000 !important;
+            font-weight: bold !important;
+            border-radius: 0 50px 50px 0 !important;
+            padding: 0 30px !important;
+            transition: 0.3s;
+        }
+
+        /* 3. FILTROS POR PLATAFORMA */
+        .filter-wrapper {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .btn-filter {
+            background: rgba(255, 255, 255, 0.05);
+            color: white;
+            padding: 8px 18px;
+            border-radius: 20px;
+            margin: 5px;
+            border: 1px solid rgba(255, 179, 32, 0.3);
+            text-decoration: none;
+            display: inline-block;
+            transition: 0.3s;
+            font-size: 14px;
+        }
+
+        .btn-filter:hover, .btn-filter.active {
+            background: #ffb320;
+            color: black;
+            border-color: #ffb320;
+            text-decoration: none;
+        }
+
+        /* 4. GRID E CARDS COMPACTOS */
+        .card-games {
+            display: flex;
+            align-items: stretch;
+        }
+
+        .recent-game-item {
+            background: rgba(0, 0, 0, 0.9);
+            margin-bottom: 25px;
+            border-radius: 10px;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            display: flex;
+            flex-direction: column;
+            width: 100%;
+            transition: 0.3s ease;
+        }
+
+        .recent-game-item:hover {
+            transform: translateY(-8px);
+            border-color: #ffb320;
+        }
+
+        .rgi-thumb {
+            height: 150px !important;
+            background-size: cover;
+            background-position: center;
+            position: relative;
+            width: 100%;
+        }
+
+        .rgi-content {
+            padding: 15px;
+            color: white;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+        }
+
+        .rgi-content h5 {
+            color: #ffb320;
+            margin-bottom: 10px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .desc-curta {
+            font-size: 13px;
+            color: #ccc;
+            line-height: 1.5;
+            margin-bottom: 15px;
+            display: -webkit-box;
+            -webkit-line-clamp: 3;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            height: 4.5em;
+            min-height: 4.5em;
+        }
+
+        /* 5. BOTÕES DE AÇÃO */
+        .rgi-extra {
+            margin-top: auto;
+            display: flex;
+            gap: 10px;
+            justify-content: flex-end;
+        }
+
+        .rgi-star, .rgi-heart {
+            width: 36px;
+            height: 36px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            transition: 0.3s;
+        }
+
+        .rgi-star { background: #ffb320 !important; }
+        .rgi-heart { background: #ff003d !important; }
+
+        .rgi-star img, .rgi-heart img { width: 18px; }
+
+        /* 6. MENSAGEM VAZIA */
+        .sem-cadastro {
+            width: 100%;
+            max-width: 550px;
+            background-color: #ffb320;
+            padding: 15px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 20px auto;
+            border-radius: 8px;
+            color: #000;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+<div th:replace="fragments/navbar :: navbar"></div>
+
+<section class="spad">
+    <div class="container">
+
+        <div class="section-title estilo text-center">
+            <h2>Catálogo de <span>Jogos</span></h2>
+        </div>
+
+        <div class="search-container">
+            <form th:action="@{/games}" method="get">
+                <div class="input-group">
+                    <input type="text" name="keyword" th:value="${keyword}"
+                           class="form-control search-input"
+                           placeholder="Buscar por nome do jogo...">
+                    <div class="input-group-append">
+                        <button class="btn btn-search" type="submit">BUSCAR</button>
+                    </div>
+                </div>
+            </form>
+        </div>
+
+        <div class="filter-wrapper">
+            <a th:href="@{/games}" class="btn-filter"
+               th:classappend="${plataformaSelecionada == null} ? 'active'">Todos</a>
+
+            <a th:href="@{/games(plataforma='Steam')}" class="btn-filter"
+               th:classappend="${plataformaSelecionada == 'Steam'} ? 'active'">Steam</a>
+
+            <a th:href="@{/games(plataforma='Game Pass')}" class="btn-filter"
+               th:classappend="${plataformaSelecionada == 'Game Pass'} ? 'active'">Game Pass</a>
+
+            <a th:href="@{/games(plataforma='Epic Games')}" class="btn-filter"
+               th:classappend="${plataformaSelecionada == 'Epic Games'} ? 'active'">Epic Games</a>
+
+            <a th:href="@{/games(plataforma='PlayStation')}" class="btn-filter"
+               th:classappend="${plataformaSelecionada == 'PlayStation'} ? 'active'">PlayStation</a>
+
+            <a th:href="@{/games(plataforma='Xbox')}" class="btn-filter"
+               th:classappend="${plataformaSelecionada == 'Xbox'} ? 'active'">Xbox</a>
+
+            <a th:href="@{/games(plataforma='Nintendo')}" class="btn-filter"
+               th:classappend="${plataformaSelecionada == 'Nintendo'} ? 'active'">Nintendo</a>
+
+
+        </div>
+
+        <div class="sem-cadastro" th:if="${games.empty}">
+            <span th:if="${plataformaSelecionada != null}">
+                Nenhum jogo de <span th:text="${plataformaSelecionada}"></span> encontrado.
+            </span>
+            <span th:if="${plataformaSelecionada == null and keyword != null}">
+                Nenhum resultado para "<span th:text="${keyword}"></span>".
+            </span>
+            <span th:if="${plataformaSelecionada == null and (keyword == null or keyword == '')}">
+                O catálogo está vazio.
+            </span>
+        </div>
+
+        <div class="row">
+            <div class="col-lg-4 col-md-6 card-games" th:each="game : ${games}">
+                <div class="recent-game-item">
+
+                    <div class="rgi-thumb" th:style="'background-image: url(' + ${game.ImagemUrl} + ');'">
+                        <span th:text="${game.genero}" class="cata new"
+                              style="font-size: 10px; padding: 2px 8px; margin: 10px;">Gênero</span>
+                    </div>
+
+                    <div class="rgi-content">
+                        <h5 th:text="${game.nome}">Nome do Jogo</h5>
+
+                        <p class="desc-curta" th:text="${game.descricao}"></p>
+
+                        <div class="rgi-extra">
+                            <div class="rgi-star">
+                                <a th:href="${game.link}" target="_blank">
+                                    <img src="/assets/img/shopping_cart_24dp_000000_FILL0_wght400_GRAD0_opsz24.png">
+                                </a>
+                            </div>
+                            <div class="rgi-heart">
+                                <a th:href="@{/games/favoritar/{id} (id=${game.id})}">
+                                    <img src="/assets/img/icons/heart.png">
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<div th:replace="fragments/footer :: footer"></div>
+<div th:replace="fragments/script :: script"></div>
+
+</body>
+</html>

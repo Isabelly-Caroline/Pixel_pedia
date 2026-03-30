@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="">
+<body>
+<div th:fragment="navbar">
+  <header class="menu-pricipal">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet">
+
+    <div class="container-nav">
+      <!-- logo -->
+      <div>
+        <a class="site-logo" th:href="@{/home/admin}">
+          <img src="/assets/img/logoOfc.png" alt="">
+        </a>
+      </div>
+      <div>
+        <!-- site menu -->
+        <nav class="menu-pricipal-nav">
+          <div class="menu-desktop">
+              <ul >
+
+                <li><a th:href="@{/home/admin}">Home</a></li>
+                <li><a th:href="@{/games/admin}">Games</a></li>
+                <li><a th:href="@{/user}">Usuarios</a></li>
+                <li><a th:href="@{/dev}">Desenvolvedoras</a></li>
+                <li><a th:href="@{/admin}">Admins</a></li>
+              </ul>
+            </div>
+        </nav>
+      </div>
+
+      <style>
+        .header-btn a {
+          color: white;
+          transition: color 0.3s ease;
+          cursor: pointer;
+        }
+
+        .header-btn a:hover {
+          color: #ffb320;
+        }
+      </style>
+
+      <div class="menu-icons">
+      <div class="dropdown">
+        <img src="/assets/img/icons/menuOfc.png" class="menu-icon hidden" alt="menu" id="menuToggle">
+        <div class="dropdown-content" id="mobileMenu">
+          <a th:href="@{/home/admin}">Home</a>
+          <a th:href="@{/games/admin}">Games</a>
+          <a th:href="@{/user}">Usuarios</a>
+          <a th:href="@{/dev}">Desenvolvedoras</a>
+          <a th:href="@{/admin}">Admins</a>
+        </div>
+      </div>
+      <div class="header-btn">
+        <a href="/logout" title="Sair">
+          <svg xmlns="http://www.w3.org/2000/svg" width="23" height="23" fill="currentColor" class="bi bi-box-arrow-left" viewBox="0 0 16 16">
+            <path fill-rule="evenodd" d="M6 12.5a.5.5 0 0 0 .5.5h8a.5.5 0 0 0 .5-.5v-9a.5.5 0 0 0-.5-.5h-8a.5.5 0 0 0-.5.5v2a.5.5 0 0 1-1 0v-2A1.5 1.5 0 0 1 6.5 2h8A1.5 1.5 0 0 1 16 3.5v9a1.5 1.5 0 0 1-1.5 1.5h-8A1.5 1.5 0 0 1 5 12.5v-2a.5.5 0 0 1 1 0z"/>
+            <path fill-rule="evenodd" d="M.146 8.354a.5.5 0 0 1 0-.708l3-3a.5.5 0 1 1 .708.708L1.707 7.5H10.5a.5.5 0 0 1 0 1H1.707l2.147 2.146a.5.5 0 0 1-.708.708z"/>
+          </svg>
+        </a>
+      </div>
+    </div>
+    </div>
+  </header>
+
+  <script>
+    const toggleBtn = document.getElementById("menuToggle");
+    const mobileMenu = document.getElementById("mobileMenu");
+
+    toggleBtn.addEventListener("click", () => {
+      mobileMenu.classList.toggle("show");
+    });
+  </script>
+</div>
+
+
+</body>
+</html>

@@ -1,0 +1,240 @@
+  <<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <title>Cadastro de Jogos</title>
+  <div th:replace="fragments/config :: config"></div>
+</head>
+<body>
+<style>
+  .fundo{
+    background-image: url('/assets/img/fundo-login.png'); /* Ou use uma imagem escura estilo Netflix */
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    height: 140vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+</style>
+
+<div class="wrapper">
+
+
+
+  <div class="main-panel">
+    <div class="main-header">
+      <!-- Navbar Header -->
+      <div th:replace="fragments/navbar-admin :: navbar"></div>
+      <!-- End Navbar -->
+    </div>
+
+
+<div class="fundo">
+  <div class="container">
+    <div class="page-inner">
+    <br>
+      <div class="row">
+        <div class="col-md-12">
+          <div class="card card-style">
+            <form th:action="@{/games/salvar}" th:object="${game}" enctype="multipart/form-data" method="post">
+              <div class="card-header">
+                <div class="card-title"></div><div class="page-header">
+                <h3 class="fw-bold mb-3" style="color: white" >Dados do jogo</h3>
+
+              </div>
+              </div>
+              <div class="card-body">
+                <div class="row">
+                  <div class="col-md-12 col-lg-12">
+                    <div class="form-group">
+                      <label for="nome">Nome do jogo</label>
+                      <input
+                              type="text"
+                              class="form-control"
+                              id="nome"
+                              placeholder="Informe o nome do jogo"
+                              th:field="*{nome}"
+                              required
+                      />
+                      <small id="erro-nome" style="color: red; display: none;">
+                        O nome não pode conter apenas símbolos.
+                      </small>
+                    </div>
+
+                    <div class="form-group">
+                      <label for="desc">Descrição</label>
+                      <input
+                              type="text"
+                              class="form-control"
+                              id="desc"
+                              placeholder="Descrição do jogo"
+                              th:field="*{descricao}"
+                              required
+                      />
+                      <small id="erro-desc" style="color: red; display: none;">
+                        A descrição deve conter pelo menos uma letra.
+                      </small>
+                    </div>
+
+
+                    <div class="form-group">
+                      <label for="imagem">Capa</label>
+                      <input
+                              id="imagem"
+                              type="file"
+                              class="form-control"
+                              name="imagem"
+                              accept="image/*"
+                              required
+                      />
+                      <img id="preview" src="" alt="Prévia da imagem" style="max-width: 300px; display: none;">
+
+                    </div>
+
+                    <div class="form-group">
+                      <label for="genero">Genêro</label>
+                      <input
+                              type="text"
+                              class="form-control"
+                              id="genero"
+                              placeholder="Informe o gênero do jogo"
+                              th:field="*{genero}"
+                              oninput="this.value = this.value.replace(/[^A-Za-zÀ-ÿ\s]/g, '')"
+                              required
+                      />
+                    </div>
+
+                    <div class="form-group">
+                      <label for="desenvolvedora">Desenvolvedora</label>
+                      <select class="form-control"
+                              th:field="*{categoriaId}"
+                              id="desenvolvedora"
+                              required>
+                        <option value="" disabled selected >Selecione uma desenvolvedora...</option>
+                        <option th:each="dev : ${desenvolvedoras}"
+                                th:value="${dev.id}"
+                                th:text="${dev.nome}">
+                        </option>
+
+                      </select>
+                    </div>
+                    <div class="form-group">
+                      <label for="plataforma">Plataforma</label>
+                      <select class="form-control"
+                              th:field="*{plataforma}"
+                              id="plataforma"
+                              required >
+                        <option value="" selected disabled>Selecione uma plataforma...</option>
+                        <option value="playstation">PlayStation</option>
+                        <option value="xbox">Xbox</option>
+                        <option value="nintendo">Nintendo</option>
+                        <option value="steam">Steam</option>
+                        <option value="epicgames">Epic Games</option>
+                        <option value="gamepass">Game Pass</option>
+                      </select>
+                    </div>
+
+                    <div class="form-group">
+                      <label for="link">Link para compra</label>
+                      <input
+                              type="text"
+                              class="form-control"
+                              id="link"
+                              placeholder="Informe o Link de compra"
+                              th:field="*{link}"
+                              required
+                      />
+                    </div>
+
+
+                  </div>
+                </div>
+              </div>
+
+
+                <div class="card-action" style="margin: 10px">
+                  <button class="btn btn1 " type="submit">Salvar</button>
+                  <a class="btn btn2" style="background-color: #818182" th:href="@{/games/admin}">Cancelar</a>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+</div>
+    <div th:replace="fragments/footer :: footer"></div>
+
+  </div>
+
+</div>
+<div th:replace="fragments/script :: script"></div>
+
+<script>
+  document.querySelector("form").addEventListener("submit", function (e) {
+    let valido = true;
+
+    // Regex
+    const temLetra = /[A-Za-zÀ-ÿ]/;       // precisa de pelo menos uma letra
+    const apenasSimbolos = /^[^\w\s]+$/;  // só símbolos (sem letras/números/espaços)
+
+    // ---- Validação Nome ----
+    const campoNome = document.getElementById("nome");
+    const erroNome = document.getElementById("erro-nome");
+    const valorNome = campoNome.value.trim();
+
+    if (apenasSimbolos.test(valorNome)) {
+      valido = false;
+      erroNome.style.display = "block";
+      campoNome.style.borderColor = "red";
+    } else {
+      erroNome.style.display = "none";
+      campoNome.style.borderColor = "";
+    }
+
+    // ---- Validação Descrição ----
+    const campoDesc = document.getElementById("desc");
+    const erroDesc = document.getElementById("erro-desc");
+    const valorDesc = campoDesc.value.trim();
+
+    if (!temLetra.test(valorDesc)) {
+      valido = false;
+      erroDesc.style.display = "block";
+      campoDesc.style.borderColor = "red";
+    } else {
+      erroDesc.style.display = "none";
+      campoDesc.style.borderColor = "";
+    }
+
+    // Bloqueia envio se algum campo estiver inválido
+    if (!valido) e.preventDefault();
+  });
+</script>
+<script>
+  const input = document.getElementById('imagem');
+  const preview = document.getElementById('preview');
+
+  input.addEventListener('change', function () {
+    const file = this.files[0];
+
+    if (file) {
+      const reader = new FileReader();
+
+      reader.addEventListener('load', function () {
+        preview.setAttribute('src', this.result);
+        preview.style.display = 'block'; // mostra a imagem
+      });
+
+      reader.readAsDataURL(file); // lê a imagem como base64
+    } else {
+      preview.setAttribute('src', '');
+      preview.style.display = 'none';
+    }
+  });
+</script>
+
+
+</body>
+</html>

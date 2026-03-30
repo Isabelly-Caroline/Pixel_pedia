@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Cadastro de Usuários</title>
+    <div th:replace="fragments/config :: config"></div>
+</head>
+<body>
+<style>
+    .fundo{
+        background-image: url('/assets/img/fundo-login.png'); /* Ou use uma imagem escura estilo Netflix */
+        background-size: cover;
+        background-position: center;
+        background-repeat: no-repeat;
+        height: 110vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+</style>
+
+
+
+<div class="wrapper">
+
+    <div class="main-panel">
+        <span th:text="${mensagem}"></span>
+        <div class="fundo">
+        <div class="container">
+            <div class="page-inner">
+                <div class="page-header">
+                    <h3 class="fw-bold mb-3" style="color: white">Cadastrar Administrador</h3>
+                </div>
+                <div class="row">
+                    <div class="col-md-12">
+                        <div class="card card-style">
+                            <form th:action="@{/admin/salvar}" th:object="${admin}" method="post" id="formAdmin">
+                                <input type="hidden" th:field="*{id}">
+                                <div class="card-header">
+                                    <div class="card-title">Dados do Administrador</div>
+                                </div>
+                                <div class="card-body">
+                                    <div class="row">
+                                        <div class="col-md-12 col-lg-12">
+                                            <div class="form-group">
+                                                <label for="nome">Nome do Adiministrador</label>
+                                                <input
+                                                        type="text"
+                                                        class="form-control"
+                                                        id="nome"
+                                                        placeholder="Informe o Nome do Adiministrador"
+                                                        th:field="*{nome}"
+                                                />
+                                            </div>
+
+                                            <div class="form-group">
+                                                <label for="email">Email</label>
+                                                <input
+                                                        type="email"
+                                                        class="form-control"
+                                                        id="email"
+                                                        placeholder="Informe o Email do Adiministrador"
+                                                        th:field="*{email}"
+                                                />
+                                            </div>
+                                            <div class="form-group">
+                                                <label for="cpf">Cpf</label>
+                                                <input
+                                                        type="text"
+                                                        class="form-control"
+                                                        id="cpf"
+                                                        placeholder="Informe o CPF do Adiministrador"
+                                                        th:field="*{cpf}"
+                                                />
+                                            </div>
+
+                                            <div class="form-group">
+                                                <label for="password">Senha</label>
+                                                <input
+                                                        type="password"
+                                                        class="form-control"
+                                                        id="password"
+                                                        placeholder="Informe a Senha"
+                                                        th:field="*{senha}"
+                                                />
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="card-action px-4 pb-4">
+                                    <button class="btn btn1" type="submit">Salvar</button>
+                                    <a class="btn btn2" th:href="@{/admin}">Cancelar</a>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+</div>
+</div>
+</div>
+
+        <div th:replace="fragments/footer :: footer"></div>
+    </div>
+
+<div th:replace="fragments/script :: script"></div>
+
+<!-- Scripts da máscara e validação -->
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery.mask/1.14.16/jquery.mask.min.js"></script>
+<script>
+    // aplica a máscara no campo CPF
+    $(document).ready(function(){
+        $('#cpf').mask('000.000.000-00');
+    });
+
+    // função de validação de CPF
+    function validarCPF(cpf) {
+        cpf = cpf.replace(/[^\d]+/g,''); // remove pontos e traço
+        if(cpf.length !== 11) return false;
+
+        // elimina CPFs inválidos conhecidos
+        if (/^(\d)\1{10}$/.test(cpf)) return false;
+
+        let soma = 0, resto;
+        for (let i = 1; i <= 9; i++) soma += parseInt(cpf.substring(i-1, i)) * (11 - i);
+        resto = (soma * 10) % 11;
+        if ((resto === 10) || (resto === 11)) resto = 0;
+        if (resto !== parseInt(cpf.substring(9, 10))) return false;
+
+        soma = 0;
+        for (let i = 1; i <= 10; i++) soma += parseInt(cpf.substring(i-1, i)) * (12 - i);
+        resto = (soma * 10) % 11;
+        if ((resto === 10) || (resto === 11)) resto = 0;
+        if (resto !== parseInt(cpf.substring(10, 11))) return false;
+
+        return true;
+    }
+
+    // valida antes de enviar o formulário
+    document.getElementById("formUsuario").addEventListener("submit", function(e) {
+        const cpf = document.getElementById("cpf").value;
+        if(!validarCPF(cpf)) {
+            e.preventDefault();
+            alert("⚠️ CPF inválido! Verifique e tente novamente.");
+        }
+    });
+</script>
+
+</body>
+</html>

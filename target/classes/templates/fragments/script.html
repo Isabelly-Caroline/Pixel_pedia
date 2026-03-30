@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+<div th:fragment="script">
+      <script src="/assets/js/jquery-3.2.1.min.js"></script>
+      <script src="/assets/js/bootstrap.min.js"></script>
+      <script src="/assets/js/owl.carousel.min.js"></script>
+      <script src="/assets/js/jquery.marquee.min.js"></script>
+      <script src="/assets/js/main.js"></script>
+
+      <!-- Script que aplica o background das imagens -->
+      <script>
+            $(document).ready(function () {
+                  $('.set-bg').each(function () {
+                        var bg = $(this).data('setbg');
+                        $(this).css('background-image', 'url(' + bg + ')');
+                  });
+            });
+      </script>
+</div>
+</body>
+</html>

@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+    <div th:replace="fragments/config :: config"></div>
+</head>
+<body>
+<div th:replace="fragments/navbar-admin :: navbar"></div>
+<br>
+<br>
+<div class="container">
+    <div class="page-inner">
+        <div class="row">
+            <div class="alert alert-success alert-dismissible fade show" th:if="${mensagem}">
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                <span th:text="${mensagem}"></span>
+            </div>
+            <div class="col-md-12">
+                <div class="card">
+                    <div class="card-header">
+                        <span class="card-title">Listagem de <b>Desenvolvedoras</b></span>
+                        <a
+                                th:href="@{dev/novo}"
+                                class="btn btn-primary"
+                                style="float: right"
+                        > Nova Desenvolvedora</a>
+                    </div>
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table
+                                    id="basic-datatables"
+                                    class="display table table-striped table-hover"
+                            >
+                                <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Nome</th>
+                                    <th>Ações</th>
+                                </tr>
+                                </thead>
+                                <tbody>
+                                <tr th:if="${desenvolvedoras.empty}">
+                                    <td colspan="5">Nenhum registro encontrado</td>
+                                </tr>
+
+                                <tr th:each="dev : ${desenvolvedoras}">
+                                    <td><span th:text="${dev.id}">ID</span></td>
+                                    <td><span th:text="${dev.nome}">Nome</span></td>
+                                    <td>
+                                        <a  th:href="@{dev/editar/{id} (id=${dev.id})}"
+                                            class="edit" data-toggle="modal"
+                                        >
+                                            <img src="/assets/img/icons/editblue.svg" alt="Editar" style="width: 25px">
+                                        </a>
+                                        <a th:href="@{dev/excluir/{id} (id=${dev.id})}"
+                                           th:data-confirm-delete="|Você gostaria de apagar ${dev.nome}?|"
+                                           onclick="if (!confirm(this.getAttribute('data-confirm-delete'))) return false"
+
+                                           id="alertDelete"
+                                           class="delete"
+                                        >
+                                            <img src="/assets/img/icons/deletered.svg" alt="Excluir" style="width: 25px">
+                                        </a>
+                                    </td>
+                                </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+</body>
+</html>

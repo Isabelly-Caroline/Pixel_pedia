@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title>Cadastrar Desenvolvedora</title>
+  <link rel="stylesheet"
+        href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+  <script>
+    function validarNome(event) {
+      const nomeInput = document.getElementById("nome");
+      const valor = nomeInput.value.trim();
+
+      // Verifica se é apenas números
+      const apenasNumeros = /^[0-9]+$/;
+      // Verifica se é apenas símbolos (não contém letras nem números)
+      const apenasSimbolos = /^[^a-zA-Z0-9]+$/;
+
+      if (apenasNumeros.test(valor) || apenasSimbolos.test(valor)) {
+        alert("O nome não pode conter apenas números ou apenas símbolos!");
+        event.preventDefault(); // Impede envio do formulário
+        return false;
+      }
+      return true;
+    }
+  </script>
+</head>
+<body class="bg-light">
+<div th:replace="fragments/config"></div>
+<div th:replace="fragments/navbar-admin"></div>
+
+<div class="container mt-5">
+  <div class="card shadow p-4">
+    <h3 class="mb-4">Editar Desenvolvedora</h3>
+
+    <form th:action="@{/dev/salvar}"
+          th:object="${desenvolvedoras}"
+          method="post"
+          onsubmit="return validarNome(event)">
+
+      <!-- Campo Nome -->
+      <div class="form-group">
+        <input type="hidden" th:field="*{id}">
+        <label for="nome">Nome da Desenvolvedora</label>
+        <input type="text"
+               th:field="*{nome}"
+               id="nome"
+               class="form-control"
+               placeholder="Digite o nome da desenvolvedora">
+        <div class="text-danger"
+             th:if="${#fields.hasErrors('nome')}"
+             th:errors="*{nome}"></div>
+      </div>
+
+      <!-- Botões -->
+      <button type="submit" class="btn btn-primary">Salvar</button>
+      <a th:href="@{/dev}" class="btn btn-secondary">Cancelar</a>
+    </form>
+  </div>
+</div>
+
+</body>
+</html>

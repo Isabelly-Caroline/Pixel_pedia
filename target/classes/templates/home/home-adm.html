@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.w3.org/1999/xhtml">
+<head>
+    <meta charset="UTF-8">
+    <title>Home</title>
+    <div th:replace="fragments/config :: config"></div>
+
+    <style>
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f6f9;
+            margin: 0;
+            padding: 0;
+        }
+
+
+        .container-home {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 30px;
+            margin-top: 150px;
+        }
+
+        .cards {
+            background: linear-gradient(135deg, #f6b900, #ffcc33);
+            border-radius: 15px;
+            padding: 40px 30px;
+            width: 180px;
+            text-align: center;
+            text-decoration: none;
+            color: #222;
+            font-weight: bold;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+            transition: all 0.3s ease;
+        }
+
+        .cards:hover {
+            transform: translateY(-10px) scale(1.05);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+            background: linear-gradient(135deg, #ffcc33, #f6b900);
+        }
+
+
+
+
+        .cards img {
+            width: 70px;
+            margin-bottom: 15px;
+            transition: transform 0.3s ease;
+        }
+
+        .cards:hover img {
+            transform: rotate(10deg) scale(1.1);
+        }
+
+        .cards h2 {
+            font-size: 18px;
+            margin: 0;
+            font-weight: 700;
+            color: #333;
+        }
+        @media (max-width: 1000px){
+            .container-home{
+                gap:100px;
+            }
+        }
+        @media (max-width:875px){
+            .container-home{
+                margin-top: 80px;
+            }
+        }
+    </style>
+</head>
+<body>
+<div th:replace="fragments/navbar-admin :: navbar"></div>
+
+<div class="container">
+    <div class="container-home">
+        <a class="cards" th:href="@{/user}">
+            <img src="/assets/img/icons/user-solid-full.svg">
+            <h2>Users</h2>
+        </a>
+        <a class="cards" th:href="@{/admin}">
+            <img src="/assets/img/icons/user-tie-solid-full.svg">
+            <h2>Admins</h2>
+        </a>
+        <a class="cards" th:href="@{/dev}">
+            <img src="/assets/img/icons/laptop-code-solid-full.svg">
+            <h2>Desenv.</h2>
+        </a>
+        <a class="cards" th:href="@{/games/admin}">
+            <img src="/assets/img/icons/gamepad-solid-full.svg">
+            <h2>Games</h2>
+        </a>
+        <a class="cards" th:href="@{/home}">
+            <img src="/assets/img/house-solid-full.svg">
+            <h2>Home (Usuario)</h2>
+        </a>
+    </div>
+</div>
+</body>
+</html>

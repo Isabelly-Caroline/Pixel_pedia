@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Esqueceu a Senha</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Fonte moderna -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;600&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background-image: url('/assets/img/fundo-login.png');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .login-container {
+            width: 100%;
+            max-width: 420px;
+            background-color: rgba(0, 0, 0, 0.75);
+            border-radius: 8px;
+            padding: 40px;
+            color: white;
+        }
+
+        .login-container h2 {
+            font-weight: 600;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .login-container p {
+            text-align: center;
+            font-size: 0.95rem;
+            color: #ccc;
+            margin-bottom: 25px;
+        }
+
+        .imageuser{
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='white' viewBox='0 0 24 24'%3E%3Cpath d='M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8v2.4h19.2v-2.4c0-3.2-6.4-4.8-9.6-4.8z'/%3E%3C/svg%3E");
+        }
+
+        .form-control  {
+            background-color: #333;
+            color: #ffffff;
+            border: none;
+            border-radius: 4px;
+            background-repeat: no-repeat;
+            background-position: left 10px center;
+            background-size: 20px 20px;
+            padding-left: 40px;
+        }
+
+        .form-control:focus{
+            background-color: #333;
+            box-shadow: 0 0 10px rgba(106, 106, 106, 0.3);
+        }
+
+        .form-control::placeholder {
+            color: #bbb;
+        }
+
+        .btn-login {
+            background-color: #ffb600;
+            color: white;
+            font-weight: 500;
+            border: none;
+            border-radius: 4px;
+            padding: 10px 0;
+            transition: background-color 0.3s ease;
+        }
+
+        .btn-login:hover {
+            background-color: #ffdc8e;
+        }
+
+        .btn-secondary-custom {
+            background-color: transparent;
+            color: white;
+            border: 1px solid #aaa;
+            border-radius: 4px;
+            padding: 10px 0;
+            font-weight: 500;
+            transition: background-color 0.3s ease;
+        }
+
+        .btn-secondary-custom:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+        }
+
+        .form-label {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+
+<div class="login-container">
+    <h2>Recuperar Senha</h2>
+    <p>Digite seu e-mail para receber o link de redefinição de senha.</p>
+    <form th:action="@{/login/esqueceu}" method="post">
+        <div class="mb-3">
+            <label for="email" class="form-label">E-mail</label>
+            <input type="email" name="email" class="imageuser form-control" id="email" placeholder="Seu e-mail" required>
+        </div>
+        <div class="d-grid">
+            <input type="submit" class="btn btn-login" value="Enviar link de recuperação">
+        </div>
+        <div class="d-grid mt-2">
+            <a class="btn btn-secondary-custom" th:href="@{/login}">Voltar ao Login</a>
+        </div>
+    </form>
+</div>
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Contato</title>
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <div th:replace="fragments/config :: config"></div>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background-image: url('/assets/img/fundo-login.png');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            color: #fff;
+            display: flex;
+            flex-direction: column;
+            min-height: 110vh;
+        }
+
+        .page-title {
+            text-align: center;
+            font-size: 36px;
+            font-weight: 600;
+            color: #ffb600;
+            margin-top: 40px;
+            margin-bottom: 20px;
+            letter-spacing: 1px;
+        }
+
+        .page-title::after {
+            content: "";
+            display: block;
+            width: 70px;
+            height: 3px;
+            background: #ffb600;
+            margin: 8px auto 0;
+            border-radius: 4px;
+        }
+
+        /* Layout */
+        .container1 {
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            flex-wrap: wrap;
+            padding: 0 30px 50px;
+            margin-top: 25px;
+            gap: 60px;
+        }
+
+        .left, .right {
+            flex: 1;
+            min-width: 320px;
+            max-width: 480px;
+            background-color: rgba(0, 0, 0, 0.75);
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: 0 0 12px rgba(0,0,0,0.6);
+        }
+
+        h2 {
+            color: #ffb600;
+            margin-bottom: 15px;
+            font-weight: 500;
+        }
+
+        p {
+            margin-bottom: 12px;
+            font-size: 15px;
+            line-height: 1.5;
+            color: #ddd;
+        }
+
+        /* Siga-nos */
+        .siganos {
+            margin-top: 25px;
+        }
+
+        .social-icons {
+            margin-top: 12px;
+        }
+
+        .social-icons a {
+            text-decoration: none;
+            color: #ffb600;
+            margin-right: 15px;
+            font-size: 22px;
+            transition: all 0.3s ease;
+        }
+
+        .social-icons a:hover {
+            color: #ffdc8e;
+            transform: scale(1.2);
+        }
+
+        /* Formulário */
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        input[type="text"],
+        input[type="email"],
+        textarea {
+            width: 100%;
+            padding: 14px;
+            border: none;
+            border-radius: 6px;
+            font-size: 15px;
+            background-color: #333;
+            color: #fff;
+            transition: all 0.3s ease;
+        }
+
+        input::placeholder,
+        textarea::placeholder {
+            color: #bbb;
+        }
+
+        input:focus,
+        textarea:focus {
+            outline: none;
+            border: 1px solid #ffb600;
+            box-shadow: 0 0 8px rgba(255, 182, 0, 0.5);
+        }
+
+        textarea {
+            height: 140px;
+            resize: none;
+        }
+
+        .button-wrapper {
+            text-align: center;
+        }
+
+        button {
+            background-color: #ffb600;
+            color: #000;
+            border: none;
+            padding: 12px 25px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 500;
+            border-radius: 6px;
+            transition: all 0.3s ease;
+            width: 100%;
+        }
+
+        button:hover {
+            background-color: #ffdc8e;
+            transform: scale(1.03);
+        }
+
+        /* Responsivo */
+        @media (min-width: 1199px) {
+            .container1{
+                padding: 0 30px 33px;
+            }
+        }
+        @media (max-width: 1199px) {
+            .container1 {
+                gap: 40px;
+                padding: 0 30px 0;
+                margin-bottom: 30px;
+            }
+            .page-title{
+                margin-top: 30px;
+            }
+            h2{
+                font-size: 25px;
+            }
+            input{
+                height: 35px;
+            }
+            textarea{
+                height: 95px;
+            }
+        }
+
+        @media (max-width: 991px) {
+            .container1 {
+                gap: 40px;
+                padding: 20px;
+            }
+        }
+        @media (max-width: 770px) {
+            .container1 {
+                gap: 40px;
+                padding: 20px;
+
+            }
+        }
+    </style>
+</head>
+<body>
+<div th:replace="fragments/navbar :: navbar"></div>
+
+<div class="page-title">Contate-nos</div>
+
+<div class="container1">
+    <!-- Localização -->
+    <div class="left">
+        <h2>Localização</h2>
+        <p>Rua do Sesi, 400 - São Roque</p>
+
+        <h2 class="siganos">Siga-nos</h2>
+        <div class="social-icons">
+            <a href="#"><i class="fab fa-facebook-f"></i></a>
+            <a href="#"><i class="fab fa-twitter"></i></a>
+            <a href="#"><i class="fab fa-instagram"></i></a>
+            <a href="#"><i class="fab fa-google-plus-g"></i></a>
+        </div>
+    </div>
+
+    <!-- Formulário -->
+    <div class="right">
+        <h2>Formulário de Contato</h2>
+        <div class="form-group">
+            <input type="text" placeholder="Digite seu nome">
+        </div>
+        <div class="form-group">
+            <input type="email" placeholder="Digite um e-mail válido">
+        </div>
+        <div class="form-group">
+            <textarea placeholder="Digite sua mensagem"></textarea>
+        </div>
+        <div class="button-wrapper">
+            <button>Enviar</button>
+        </div>
+    </div>
+</div>
+
+<div th:replace="fragments/footer :: footer"></div>
+</body>
+</html>

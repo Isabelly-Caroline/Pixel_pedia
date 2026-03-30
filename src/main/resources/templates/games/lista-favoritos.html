@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="pt-br">
+<head>
+    <div th:replace="fragments/config :: config"></div>
+    <meta charset="UTF-8">
+    <title>PixelPedia | Lista Favoritos</title>
+
+    <style>
+        /* FUNDO FIXO E COBRINDO TUDO */
+        html, body {
+            margin: 0;
+            padding: 0;
+            min-height: 100%;
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)),
+                        url('/assets/img/fundo-login.png') no-repeat center center fixed;
+            background-size: cover;
+        }
+
+        /* CARD COMPACTO E ALINHADO */
+        .card-games {
+            display: flex;
+            align-items: stretch;
+        }
+
+        .recent-game-item {
+            background: rgba(0, 0, 0, 0.9);
+            margin-bottom: 25px;
+            border-radius: 8px;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            display: flex;
+            flex-direction: column;
+            width: 100%;
+            transition: 0.3s;
+        }
+
+        .recent-game-item:hover {
+            transform: translateY(-5px);
+            border-color: #ffb320;
+        }
+
+        /* IMAGEM COMPACTA (150px) */
+        .rgi-thumb {
+            height: 150px !important;
+            background-size: cover;
+            background-position: center;
+            position: relative;
+            width: 100%;
+        }
+
+        /* CONTEÚDO DINÂMICO */
+        .rgi-content {
+            padding: 15px;
+            color: white;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+        }
+
+        .rgi-content h5 {
+            color: #ffb320;
+            margin-bottom: 10px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        /* DESCRIÇÃO TRAVADA EM 3 LINHAS (SEM CORTAR LETRAS) */
+        .desc-curta {
+            font-size: 13px;
+            color: #ccc;
+            line-height: 1.5;
+            margin-bottom: 15px;
+
+            display: -webkit-box;
+            -webkit-line-clamp: 3;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+            text-overflow: ellipsis;
+
+            height: 4.5em;
+            min-height: 4.5em;
+        }
+
+        /* BOTÕES NA BASE */
+        .rgi-extra {
+            margin-top: auto;
+            display: flex;
+            gap: 10px;
+            justify-content: flex-end;
+            padding-top: 5px;
+        }
+
+        .rgi-star, .rgi-delete {
+            width: 35px;
+            height: 35px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            transition: 0.3s;
+        }
+
+        .rgi-star { background: #ffb320 !important; }
+        .rgi-delete { background: #ff003d !important; } /* Vermelho para excluir */
+
+        .rgi-star:hover, .rgi-delete:hover {
+            transform: scale(1.1);
+            filter: brightness(1.2);
+        }
+
+        .rgi-star img, .rgi-delete img { width: 18px; }
+    </style>
+</head>
+<body>
+<div th:replace="fragments/navbar :: navbar"></div>
+
+<section class="spad">
+    <div class="container">
+        <div class="section-title estilo">
+            <h2>Lista de Favoritos</h2>
+        </div>
+
+        <div class="row">
+            <div class="col-lg-4 col-md-6 card-games" th:each="game : ${favGames}">
+                <div class="recent-game-item">
+                    <div class="rgi-thumb" th:style="'background-image: url(' + ${game.ImagemUrl} + ');'">
+                        <span th:text="${game.genero}" class="cata new" style="font-size: 10px; padding: 2px 8px; margin: 10px;">Gênero</span>
+                    </div>
+
+                    <div class="rgi-content">
+                        <h5 th:text="${game.nome}">Nome</h5>
+
+                        <p class="desc-curta" th:text="${game.descricao}"></p>
+
+                        <div class="rgi-extra">
+                            <div class="rgi-star">
+                                <a th:href="${game.link}" target="_blank">
+                                    <img src="/assets/img/shopping_cart_24dp_000000_FILL0_wght400_GRAD0_opsz24.png">
+                                </a>
+                            </div>
+                            <div class="rgi-delete">
+                                <a th:href="@{/fav/excluir/{id} (id=${game.id})}" onclick="return confirm('Tem certeza que deseja tirar dos favoritos?')">
+                                    <img src="/assets/img/delete.png" alt="Excluir">
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<div th:replace="fragments/footer :: footer"></div>
+<div th:replace="fragments/script :: script"></div>
+</body>
+</html>
